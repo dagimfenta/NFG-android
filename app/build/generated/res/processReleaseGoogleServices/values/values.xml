@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">335084152420</string>
+    <string name="google_api_key" translatable="false">AIzaSyBO1-6o1VJlx4kNS2cT8LUvhxXbqUr_gCk</string>
+    <string name="google_app_id" translatable="false">1:335084152420:android:a6995abb430c34104f6171</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBO1-6o1VJlx4kNS2cT8LUvhxXbqUr_gCk</string>
+    <string name="google_storage_bucket" translatable="false">nfg-logistics.firebasestorage.app</string>
+    <string name="project_id" translatable="false">nfg-logistics</string>
+</resources>

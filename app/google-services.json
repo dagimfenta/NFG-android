@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "335084152420",
+    "project_id": "nfg-logistics",
+    "storage_bucket": "nfg-logistics.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:335084152420:android:a6995abb430c34104f6171",
+        "android_client_info": {
+          "package_name": "com.nfg.nfgandroid"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBO1-6o1VJlx4kNS2cT8LUvhxXbqUr_gCk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

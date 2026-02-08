@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="ic_launcher_background">#FFFFFF</color>
+    <color name="nfg_blue">#6F9ED0</color>
+    <color name="nfg_blue_dark">#5C88BA</color>
+    <color name="nfg_blue_light">#9FC0E3</color>
+    <color name="nfg_gray">#B0BEC5</color>
+    <color name="nfg_text_dark">#263238</color>
+    <color name="white">#FFFFFFFF</color>
+    <string name="app_name">NFG Logistics</string>
+    <string name="close">Close</string>
+    <string name="drop_off">📤 Drop Off</string>
+    <string name="empty_status">🧲 Empty</string>
+    <string name="fuel_receipt">⛽ Fuel Receipt</string>
+    <string name="gcm_defaultSenderId" translatable="false">335084152420</string>
+    <string name="google_api_key" translatable="false">AIzaSyBO1-6o1VJlx4kNS2cT8LUvhxXbqUr_gCk</string>
+    <string name="google_app_id" translatable="false">1:335084152420:android:a6995abb430c34104f6171</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBO1-6o1VJlx4kNS2cT8LUvhxXbqUr_gCk</string>
+    <string name="google_storage_bucket" translatable="false">nfg-logistics.firebasestorage.app</string>
+    <string name="home_subtitle">LOGISTICS</string>
+    <string name="home_title">NFG</string>
+    <string name="loaded">📦 Loaded</string>
+    <string name="loads">🚚 Loads</string>
+    <string name="on_site_receiver">📍 On Site at Receiver</string>
+    <string name="on_site_shipper">📍 On Site at Shipper</string>
+    <string name="pick_up">📥 Pick Up</string>
+    <string name="project_id" translatable="false">nfg-logistics</string>
+    <string name="receipt_upload">🧾 Receipts</string>
+    <string name="road_service_receipt">🛠️ Road Service Receipt</string>
+    <string name="status_updated">Your status has been updated</string>
+    <string name="status_updates">🕒 Status</string>
+    <style name="Base.Theme.NFG" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/nfg_blue</item>
+        <item name="colorPrimaryContainer">@color/nfg_blue_light</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/nfg_blue_dark</item>
+        <item name="android:navigationBarColor">@color/white</item>
+    </style>
+    <style name="Theme.NFG" parent="Base.Theme.NFG"/>
+</resources>

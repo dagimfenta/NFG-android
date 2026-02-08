@@ -1,0 +1,998 @@
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/models/Dispatch.kt:60: Warning: Implicitly using the default locale is a common source of bugs: Use String.format(Locale, ...) instead [DefaultLocale]
+                    val formattedTime = String.format("%d:%02d %s", hour12, minute, amPm)
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.ROOT) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+/Users/dagim/NFG/app/src/main/AndroidManifest.xml:7: Warning: Your app is currently not handling Selected Photos Access introduced in Android 14+ [SelectedPhotoAccess]
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SelectedPhotoAccess":
+   Selected Photo Access is a new ability for users to share partial access to
+   their photo library when apps request access to their device storage on
+   Android 14+.
+
+   Instead of letting the system manage the selection lifecycle, we recommend
+   you adapt your app to handle partial access to the photo library.
+
+   https://developer.android.com/about/versions/14/changes/partial-photo-video-access
+
+/Users/dagim/NFG/gradle/wrapper/gradle-wrapper.properties:4: Warning: A newer version of Gradle than 8.13 is available: 8.14.3 [AndroidGradlePluginVersion]
+distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.12.0 is available: 8.13.0. (There is also a newer version of 8.12.𝑥 available, if upgrading to 8.13.0 is difficult: 8.12.3) [AndroidGradlePluginVersion]
+agp = "8.12.0"
+      ~~~~~~~~
+
+   Explanation for issues of type "AndroidGradlePluginVersion":
+   This detector looks for usage of the Android Gradle Plugin where the
+   version you are using is not the current stable release. Using older
+   versions is fine, and there are cases where you deliberately want to stick
+   with an older version. However, you may simply not be aware that a more
+   recent version is available, and that is what this lint check helps find.
+
+/Users/dagim/NFG/app/build.gradle.kts:42: Warning: A newer version of com.google.firebase:firebase-bom than 33.7.0 is available: 34.4.0 [GradleDependency]
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/gradle/libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.16.0 is available: 1.17.0 [GradleDependency]
+coreKtx = "1.16.0"
+          ~~~~~~~~
+/Users/dagim/NFG/gradle/libs.versions.toml:9: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.13.0 [GradleDependency]
+material = "1.12.0"
+           ~~~~~~~~
+/Users/dagim/NFG/gradle/libs.versions.toml:10: Warning: A newer version of androidx.activity:activity than 1.10.1 is available: 1.11.0 [GradleDependency]
+activity = "1.10.1"
+           ~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+/Users/dagim/NFG/gradle/libs.versions.toml:3: Warning: A newer version of org.jetbrains.kotlin.android than 2.0.21 is available: 2.2.21 [NewerVersionAvailable]
+kotlin = "2.0.21"
+         ~~~~~~~~
+
+   Explanation for issues of type "NewerVersionAvailable":
+   This detector checks with a central repository to see if there are newer
+   versions available for the dependencies used by this project. This is
+   similar to the GradleDependency check, which checks for newer versions
+   available in the Android SDK tools and libraries, but this works with any
+   MavenCentral dependency, and connects to the library every time, which
+   makes it more flexible but also much slower.
+
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:221: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:363: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:205: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:347: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:203: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:345: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+                    <LinearLayout
+                     ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_dropoff_status.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_fuel_receipt_upload.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_loads_options.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_main.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_notifications.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pickup_status.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_receipt_options.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_road_service_receipt_upload.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_status_options.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_truck_selection.xml:8: Warning: Possible overdraw: Root element paints background @color/white with a theme that also paints a background (inferred theme is @style/Theme.NFG) [Overdraw]
+    android:background="@color/white"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+/Users/dagim/NFG/app/src/main/res/values/colors.xml:3: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#FF000000</color>
+           ~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/drawable/ic_close_24.xml:2: Warning: The resource R.drawable.ic_close_24 appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/Users/dagim/NFG/app/src/main/res/drawable/ic_launcher_background.xml:2: Warning: The resource R.drawable.ic_launcher_background appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/Users/dagim/NFG/app/src/main/res/drawable/ic_launcher_foreground.xml:1: Warning: The resource R.drawable.ic_launcher_foreground appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+/Users/dagim/NFG/app/src/main/res/values/strings.xml:10: Warning: The resource R.string.close appears to be unused [UnusedResources]
+    <string name="close">Close</string>
+            ~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+   Available options:
+
+   **skip-libraries** (default is true):
+   Whether the unused resource check should skip reporting unused resources in libraries.
+
+   Many libraries will declare resources that are part of the library surface; other modules depending on the library will also reference the resources. To avoid reporting all these resources as unused (in the context of a library), the unused resource check normally skips reporting unused resources in libraries. Instead, run the unused resource check on the consuming app module (along with `checkDependencies=true`).
+
+   However, there are cases where you want to check that all the resources declared in a library are used; in that case, you can disable the skip option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UnusedResources">
+           <option name="skip-libraries" value="true" />
+       </issue>
+   </lint>
+   ```
+
+/Users/dagim/NFG/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml:2: Warning: The application adaptive icon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+/Users/dagim/NFG/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml:2: Warning: The application adaptive roundIcon is missing a monochrome tag [MonochromeLauncherIcon]
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+^
+
+   Explanation for issues of type "MonochromeLauncherIcon":
+   If android:roundIcon and android:icon are both in your manifest, you must
+   either remove the reference to android:roundIcon if it is not needed; or,
+   supply the monochrome icon in the drawable defined by the android:roundIcon
+   and android:icon attribute.
+
+   For example, if android:roundIcon and android:icon are both in the
+   manifest, a launcher might choose to use android:roundIcon over
+   android:icon to display the adaptive app icon. Therefore, your themed
+   application iconwill not show if your monochrome attribute is not also
+   specified in android:roundIcon.
+
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoadAssignmentActivity.kt:123: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+        val editor = sharedPreferences.edit()
+                     ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/ProfileActivity.kt:51: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            sharedPreferences.edit().putBoolean("notifications_enabled", isChecked).apply()
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/ProfileActivity.kt:60: Warning: Use the KTX extension function SharedPreferences.edit instead? [UseKtx]
+            sharedPreferences.edit().putBoolean("dark_mode_enabled", isChecked).apply()
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseKtx":
+   The Android KTX libraries decorates the Android platform SDK as well as
+   various libraries with more convenient extension functions available from
+   Kotlin, allowing you to use default parameters, named parameters, and
+   more.
+
+   Available options:
+
+   **remove-defaults** (default is true):
+   Whether to skip arguments that match the defaults provided by the extension.
+
+   Extensions often provide default values for some of the parameters. For example:
+   ```kotlin
+   fun Path.readLines(charset: Charset = Charsets.UTF_8): List<String> { return Files.readAllLines(this, charset) }
+   ```
+   This lint check will by default automatically omit parameters that match the default, so if your code was calling
+
+   ```kotlin
+   Files.readAllLines(file, Charset.UTF_8)
+   ```
+   lint would replace this with
+   ```kotlin
+   file.readLines()
+   ```
+   rather than
+
+   ```kotlin
+   file.readLines(Charset.UTF_8
+   ```
+   You can turn this behavior off using this option.
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="remove-defaults" value="true" />
+       </issue>
+   </lint>
+   ```
+
+   **require-present** (default is true):
+   Whether to only offer extensions already available.
+
+   This option lets you only have lint suggest extension replacements if those extensions are already available on the class path (in other words, you're already depending on the library containing the extension method.)
+
+   To configure this option, use a `lint.xml` file with an <option> like this:
+
+   ```xml
+   <lint>
+       <issue id="UseKtx">
+           <option name="require-present" value="true" />
+       </issue>
+   </lint>
+   ```
+
+/Users/dagim/NFG/app/build.gradle.kts:42: Warning: Use version catalog instead [UseTomlInstead]
+    implementation(platform("com.google.firebase:firebase-bom:33.7.0"))
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/build.gradle.kts:45: Warning: Use version catalog instead [UseTomlInstead]
+    implementation("com.google.firebase:firebase-analytics")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/build.gradle.kts:48: Warning: Use version catalog instead [UseTomlInstead]
+    implementation("com.google.firebase:firebase-auth")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/build.gradle.kts:51: Warning: Use version catalog instead [UseTomlInstead]
+    implementation("com.google.firebase:firebase-firestore")
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseTomlInstead":
+   If your project is using a libs.versions.toml file, you should place all
+   Gradle dependencies in the TOML file. This lint check looks for version
+   declarations outside of the TOML file and suggests moving them (and in the
+   IDE, provides a quickfix to performing the operation automatically).
+
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:79: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvError.text = "Please enter your email"
+                            ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:86: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvError.text = "Please enter your password"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:94: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        btnLogin.text = "Logging in..."
+                         ~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:101: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                btnLogin.text = "Login"
+                                 ~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:110: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                        btnLogin.text = "Login"
+                                         ~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:111: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                        tvError.text = "Authentication error. Please try again."
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:139: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvError.text = "Please enter your email address first"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:153: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    tvError.text = "Password reset email sent. Check your inbox."
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:157: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                    tvError.text = "Failed to send reset email: ${task.exception?.message}"
+                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:157: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    tvError.text = "Failed to send reset email: ${task.exception?.message}"
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:165: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        btnLogin.text = "Verifying role..."
+                         ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:171: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                btnLogin.text = "Login"
+                                 ~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:201: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                        tvError.text = "Access denied. This app is only for drivers."
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:208: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    tvError.text = "User profile not found. Please contact support."
+                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:215: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                btnLogin.text = "Login"
+                                 ~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:217: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                tvError.text = "Error verifying user role: ${exception.message}"
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/LoginActivity.kt:217: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                tvError.text = "Error verifying user role: ${exception.message}"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/MyProfileActivity.kt:65: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvName.text = "Loading..."
+                       ~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/MyProfileActivity.kt:66: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvPhone.text = "Loading..."
+                        ~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/MyProfileActivity.kt:95: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                    tvName.text = "Profile not found"
+                                   ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/MyProfileActivity.kt:102: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                tvName.text = "Error loading profile"
+                               ~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:107: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Loading dispatches..."
+                    ~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:122: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                        text = "Error loading dispatches"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:136: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                        text = "No new dispatches"
+                                ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:190: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+                text = "No new dispatches"
+                        ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:217: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvLoadNumber.text = "Load number not available"
+                                 ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:230: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            tvRoute.text = "📥 ${firstPickup.city}, ${firstPickup.state} → 📤 ${lastDropoff.city}, ${lastDropoff.state}"
+                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:231: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            tvPickupInfo.text = "Pickup: ${firstPickup.getFormattedDate()} at ${firstPickup.getFormattedTime()}"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:231: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvPickupInfo.text = "Pickup: ${firstPickup.getFormattedDate()} at ${firstPickup.getFormattedTime()}"
+                                 ~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:231: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvPickupInfo.text = "Pickup: ${firstPickup.getFormattedDate()} at ${firstPickup.getFormattedTime()}"
+                                                                          ~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/NotificationsActivity.kt:233: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            tvRoute.text = "Route information not available"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/PODUploadActivity.kt:93: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        tvSelectedCount.text = "${selectedImageUris.size} $pageText selected"
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/PODUploadActivity.kt:93: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        tvSelectedCount.text = "${selectedImageUris.size} $pageText selected"
+                                                                   ~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/PODUploadActivity.kt:142: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            text = "Page $pageNumber"
+                   ~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/PODUploadActivity.kt:142: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+            text = "Page $pageNumber"
+                    ~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/PastLoadsActivity.kt:122: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            findViewById<TextView>(R.id.tvLoad0Route)?.text = "$pickupCompany → $deliveryCompany"
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/RoadServiceReceiptUploadActivity.kt:66: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        findViewById<TextView>(R.id.tvTruckNumber).text = "Truck: $truckNumber"
+                                                          ~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/java/com/nfg/nfgandroid/RoadServiceReceiptUploadActivity.kt:66: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        findViewById<TextView>(R.id.tvTruckNumber).text = "Truck: $truckNumber"
+                                                           ~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:35: Warning: Hardcoded string "Active Loads", should use @string resource [HardcodedText]
+        android:text="Active Loads"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:80: Warning: Hardcoded string "Load ID", should use @string resource [HardcodedText]
+                        android:text="Load ID"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:90: Warning: Hardcoded string "NFG-2025-1047", should use @string resource [HardcodedText]
+                        android:text="NFG-2025-1047"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:106: Warning: Hardcoded string "📄 View Rate Confirmation", should use @string resource [HardcodedText]
+                android:text="📄 View Rate Confirmation"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:120: Warning: Hardcoded string "📥 PICKUP", should use @string resource [HardcodedText]
+                android:text="📥 PICKUP"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:144: Warning: Hardcoded string "Company", should use @string resource [HardcodedText]
+                        android:text="Company"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:154: Warning: Hardcoded string "ABC Manufacturing Inc.", should use @string resource [HardcodedText]
+                        android:text="ABC Manufacturing Inc."
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:171: Warning: Hardcoded string "Pickup Number", should use @string resource [HardcodedText]
+                        android:text="Pickup Number"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:181: Warning: Hardcoded string "PU-789456", should use @string resource [HardcodedText]
+                        android:text="PU-789456"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:198: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                        android:text="Address"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:208: Warning: Hardcoded string "1250 Industrial ParkwaynChicago, IL 60607", should use @string resource [HardcodedText]
+                        android:text="1250 Industrial Parkway\nChicago, IL 60607"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:235: Warning: Hardcoded string "Date", should use @string resource [HardcodedText]
+                                android:text="Date"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:245: Warning: Hardcoded string "Oct 15, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 15, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:261: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                                android:text="Time"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:271: Warning: Hardcoded string "8:00 AM", should use @string resource [HardcodedText]
+                                android:text="8:00 AM"
+                                ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:289: Warning: Hardcoded string "📤 DELIVERY", should use @string resource [HardcodedText]
+                android:text="📤 DELIVERY"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:313: Warning: Hardcoded string "Company", should use @string resource [HardcodedText]
+                        android:text="Company"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:323: Warning: Hardcoded string "XYZ Distribution Center", should use @string resource [HardcodedText]
+                        android:text="XYZ Distribution Center"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:340: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                        android:text="Address"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:350: Warning: Hardcoded string "4567 Commerce BoulevardnIndianapolis, IN 46204", should use @string resource [HardcodedText]
+                        android:text="4567 Commerce Boulevard\nIndianapolis, IN 46204"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:377: Warning: Hardcoded string "Date", should use @string resource [HardcodedText]
+                                android:text="Date"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:387: Warning: Hardcoded string "Oct 16, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 16, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:403: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                                android:text="Time"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:413: Warning: Hardcoded string "2:00 PM", should use @string resource [HardcodedText]
+                                android:text="2:00 PM"
+                                ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_active_loads.xml:432: Warning: Hardcoded string "Update Status", should use @string resource [HardcodedText]
+                android:text="Update Status"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_dropoff_status.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_dropoff_status.xml:33: Warning: Hardcoded string "Drop Off Status", should use @string resource [HardcodedText]
+        android:text="Drop Off Status"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_fuel_receipt_upload.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_fuel_receipt_upload.xml:33: Warning: Hardcoded string "Fuel Receipt", should use @string resource [HardcodedText]
+        android:text="Fuel Receipt"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_fuel_receipt_upload.xml:52: Warning: Hardcoded string "Upload from Camera", should use @string resource [HardcodedText]
+        android:text="Upload from Camera"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_fuel_receipt_upload.xml:74: Warning: Hardcoded string "Upload from Photos", should use @string resource [HardcodedText]
+        android:text="Upload from Photos"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:35: Warning: Hardcoded string "Load Assignment", should use @string resource [HardcodedText]
+        android:text="Load Assignment"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:80: Warning: Hardcoded string "Load ID", should use @string resource [HardcodedText]
+                        android:text="Load ID"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:90: Warning: Hardcoded string "NFG-2025-1048", should use @string resource [HardcodedText]
+                        android:text="NFG-2025-1048"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:104: Warning: Hardcoded string "📥 PICKUP", should use @string resource [HardcodedText]
+                android:text="📥 PICKUP"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:128: Warning: Hardcoded string "Company", should use @string resource [HardcodedText]
+                        android:text="Company"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:138: Warning: Hardcoded string "Pacific Northwest Logistics", should use @string resource [HardcodedText]
+                        android:text="Pacific Northwest Logistics"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:155: Warning: Hardcoded string "Pickup Number", should use @string resource [HardcodedText]
+                        android:text="Pickup Number"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:165: Warning: Hardcoded string "PU-823491", should use @string resource [HardcodedText]
+                        android:text="PU-823491"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:182: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                        android:text="Address"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:192: Warning: Hardcoded string "5600 Airport Way SnSeattle, WA 98108", should use @string resource [HardcodedText]
+                        android:text="5600 Airport Way S\nSeattle, WA 98108"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:219: Warning: Hardcoded string "Date", should use @string resource [HardcodedText]
+                                android:text="Date"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:229: Warning: Hardcoded string "Oct 17, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 17, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:245: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                                android:text="Time"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:255: Warning: Hardcoded string "6:00 AM", should use @string resource [HardcodedText]
+                                android:text="6:00 AM"
+                                ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:273: Warning: Hardcoded string "📤 DELIVERY", should use @string resource [HardcodedText]
+                android:text="📤 DELIVERY"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:297: Warning: Hardcoded string "Company", should use @string resource [HardcodedText]
+                        android:text="Company"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:307: Warning: Hardcoded string "Portland Distribution Hub", should use @string resource [HardcodedText]
+                        android:text="Portland Distribution Hub"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:324: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                        android:text="Address"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:334: Warning: Hardcoded string "7200 NE Airport WaynPortland, OR 97218", should use @string resource [HardcodedText]
+                        android:text="7200 NE Airport Way\nPortland, OR 97218"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:361: Warning: Hardcoded string "Date", should use @string resource [HardcodedText]
+                                android:text="Date"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:371: Warning: Hardcoded string "Oct 17, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 17, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:387: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                                android:text="Time"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:397: Warning: Hardcoded string "11:00 AM", should use @string resource [HardcodedText]
+                                android:text="11:00 AM"
+                                ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:417: Warning: Hardcoded string "✓ Accept Load", should use @string resource [HardcodedText]
+                android:text="✓ Accept Load"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_assignment.xml:430: Warning: Hardcoded string "✗ Decline Load", should use @string resource [HardcodedText]
+                android:text="✗ Decline Load"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:35: Warning: Hardcoded string "Load Details", should use @string resource [HardcodedText]
+        android:text="Load Details"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:80: Warning: Hardcoded string "Load ID", should use @string resource [HardcodedText]
+                        android:text="Load ID"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:90: Warning: Hardcoded string "NFG-2025-1046", should use @string resource [HardcodedText]
+                        android:text="NFG-2025-1046"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:99: Warning: Hardcoded string "Status: Completed ✓", should use @string resource [HardcodedText]
+                        android:text="Status: Completed ✓"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:115: Warning: Hardcoded string "📄 View Rate Confirmation", should use @string resource [HardcodedText]
+                android:text="📄 View Rate Confirmation"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:129: Warning: Hardcoded string "📥 PICKUP", should use @string resource [HardcodedText]
+                android:text="📥 PICKUP"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:153: Warning: Hardcoded string "Company", should use @string resource [HardcodedText]
+                        android:text="Company"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:163: Warning: Hardcoded string "Detroit Steel Works", should use @string resource [HardcodedText]
+                        android:text="Detroit Steel Works"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:180: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                        android:text="Address"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:190: Warning: Hardcoded string "3400 Industrial DrivenDetroit, MI 48201", should use @string resource [HardcodedText]
+                        android:text="3400 Industrial Drive\nDetroit, MI 48201"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:217: Warning: Hardcoded string "Date", should use @string resource [HardcodedText]
+                                android:text="Date"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:227: Warning: Hardcoded string "Oct 13, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 13, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:243: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                                android:text="Time"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:253: Warning: Hardcoded string "7:00 AM", should use @string resource [HardcodedText]
+                                android:text="7:00 AM"
+                                ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:271: Warning: Hardcoded string "📤 DELIVERY", should use @string resource [HardcodedText]
+                android:text="📤 DELIVERY"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:295: Warning: Hardcoded string "Company", should use @string resource [HardcodedText]
+                        android:text="Company"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:305: Warning: Hardcoded string "Cleveland Manufacturing Co.", should use @string resource [HardcodedText]
+                        android:text="Cleveland Manufacturing Co."
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:322: Warning: Hardcoded string "Address", should use @string resource [HardcodedText]
+                        android:text="Address"
+                        ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:332: Warning: Hardcoded string "2890 Lakeside AvenuenCleveland, OH 44114", should use @string resource [HardcodedText]
+                        android:text="2890 Lakeside Avenue\nCleveland, OH 44114"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:359: Warning: Hardcoded string "Date", should use @string resource [HardcodedText]
+                                android:text="Date"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:369: Warning: Hardcoded string "Oct 13, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 13, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:385: Warning: Hardcoded string "Time", should use @string resource [HardcodedText]
+                                android:text="Time"
+                                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_load_details.xml:395: Warning: Hardcoded string "3:30 PM", should use @string resource [HardcodedText]
+                                android:text="3:30 PM"
+                                ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_loads_options.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_loads_options.xml:33: Warning: Hardcoded string "Loads", should use @string resource [HardcodedText]
+        android:text="Loads"
+        ~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_loads_options.xml:52: Warning: Hardcoded string "Active Loads", should use @string resource [HardcodedText]
+        android:text="Active Loads"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_loads_options.xml:70: Warning: Hardcoded string "Past Loads", should use @string resource [HardcodedText]
+        android:text="Past Loads"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:33: Warning: Hardcoded string "NFG", should use @string resource [HardcodedText]
+                android:text="NFG"
+                ~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:43: Warning: Hardcoded string "Logistics", should use @string resource [HardcodedText]
+                android:text="Logistics"
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:53: Warning: Hardcoded string "Welcome Back", should use @string resource [HardcodedText]
+                android:text="Welcome Back"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:62: Warning: Hardcoded string "Sign in to continue", should use @string resource [HardcodedText]
+                android:text="Sign in to continue"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:73: Warning: Hardcoded string "Email", should use @string resource [HardcodedText]
+                android:hint="Email"
+                ~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:95: Warning: Hardcoded string "Password", should use @string resource [HardcodedText]
+                android:hint="Password"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:119: Warning: Hardcoded string "Forgot Password?", should use @string resource [HardcodedText]
+                android:text="Forgot Password?"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:134: Warning: Hardcoded string "Sign In", should use @string resource [HardcodedText]
+                android:text="Sign In"
+                ~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_login.xml:148: Warning: Hardcoded string "Invalid email or password", should use @string resource [HardcodedText]
+                android:text="Invalid email or password"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:35: Warning: Hardcoded string "My Profile", should use @string resource [HardcodedText]
+        android:text="My Profile"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:73: Warning: Hardcoded string "JD", should use @string resource [HardcodedText]
+                android:text="JD"
+                ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:84: Warning: Hardcoded string "Name", should use @string resource [HardcodedText]
+                android:text="Name"
+                ~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:94: Warning: Hardcoded string "John Doe", should use @string resource [HardcodedText]
+                android:text="John Doe"
+                ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:112: Warning: Hardcoded string "Phone Number", should use @string resource [HardcodedText]
+                android:text="Phone Number"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:122: Warning: Hardcoded string "(555) 123-4567", should use @string resource [HardcodedText]
+                android:text="(555) 123-4567"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:140: Warning: Hardcoded string "Email", should use @string resource [HardcodedText]
+                android:text="Email"
+                ~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:150: Warning: Hardcoded string "john.doe@nfglogistics.com", should use @string resource [HardcodedText]
+                android:text="john.doe@nfglogistics.com"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_my_profile.xml:168: Warning: Hardcoded string "Edit Profile", should use @string resource [HardcodedText]
+        android:text="Edit Profile"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_notifications.xml:18: Warning: Hardcoded string "Notifications", should use @string resource [HardcodedText]
+        android:text="Notifications"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:35: Warning: Hardcoded string "Past Loads", should use @string resource [HardcodedText]
+        android:text="Past Loads"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:82: Warning: Hardcoded string "✓ COMPLETED", should use @string resource [HardcodedText]
+                        android:text="✓ COMPLETED"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:104: Warning: Hardcoded string "NFG-2025-XXXX", should use @string resource [HardcodedText]
+                                android:text="NFG-2025-XXXX"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:114: Warning: Hardcoded string "Company A → Company B", should use @string resource [HardcodedText]
+                                android:text="Company A → Company B"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:123: Warning: Hardcoded string "→", should use @string resource [HardcodedText]
+                            android:text="→"
+                            ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:141: Warning: Hardcoded string "Oct 15, 2025", should use @string resource [HardcodedText]
+                        android:text="Oct 15, 2025"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:182: Warning: Hardcoded string "NFG-2025-1046", should use @string resource [HardcodedText]
+                                android:text="NFG-2025-1046"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:191: Warning: Hardcoded string "Oct 13, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 13, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:200: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                            android:text="›"
+                            ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:216: Warning: Hardcoded string "📥 Detroit, MI → 📤 Cleveland, OH", should use @string resource [HardcodedText]
+                        android:text="📥 Detroit, MI → 📤 Cleveland, OH"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:256: Warning: Hardcoded string "NFG-2025-1045", should use @string resource [HardcodedText]
+                                android:text="NFG-2025-1045"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:265: Warning: Hardcoded string "Oct 11, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 11, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:274: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                            android:text="›"
+                            ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:290: Warning: Hardcoded string "📥 Milwaukee, WI → 📤 St. Louis, MO", should use @string resource [HardcodedText]
+                        android:text="📥 Milwaukee, WI → 📤 St. Louis, MO"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:330: Warning: Hardcoded string "NFG-2025-1044", should use @string resource [HardcodedText]
+                                android:text="NFG-2025-1044"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:339: Warning: Hardcoded string "Oct 9, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 9, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:348: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                            android:text="›"
+                            ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:364: Warning: Hardcoded string "📥 Columbus, OH → 📤 Pittsburgh, PA", should use @string resource [HardcodedText]
+                        android:text="📥 Columbus, OH → 📤 Pittsburgh, PA"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:404: Warning: Hardcoded string "NFG-2025-1043", should use @string resource [HardcodedText]
+                                android:text="NFG-2025-1043"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:413: Warning: Hardcoded string "Oct 7, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 7, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:422: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                            android:text="›"
+                            ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:438: Warning: Hardcoded string "📥 Chicago, IL → 📤 Indianapolis, IN", should use @string resource [HardcodedText]
+                        android:text="📥 Chicago, IL → 📤 Indianapolis, IN"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:478: Warning: Hardcoded string "NFG-2025-1042", should use @string resource [HardcodedText]
+                                android:text="NFG-2025-1042"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:487: Warning: Hardcoded string "Oct 5, 2025", should use @string resource [HardcodedText]
+                                android:text="Oct 5, 2025"
+                                ~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:496: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                            android:text="›"
+                            ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_past_loads.xml:512: Warning: Hardcoded string "📥 Louisville, KY → 📤 Nashville, TN", should use @string resource [HardcodedText]
+                        android:text="📥 Louisville, KY → 📤 Nashville, TN"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pickup_status.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pickup_status.xml:33: Warning: Hardcoded string "Pick Up Status", should use @string resource [HardcodedText]
+        android:text="Pick Up Status"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:35: Warning: Hardcoded string "Proof of Delivery", should use @string resource [HardcodedText]
+        android:text="Proof of Delivery"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:80: Warning: Hardcoded string "📋 Upload POD", should use @string resource [HardcodedText]
+                        android:text="📋 Upload POD"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:89: Warning: Hardcoded string "Please upload scanned images of the signed delivery receipt or proof of delivery document. You can select multiple pages if needed.", should use @string resource [HardcodedText]
+                        android:text="Please upload scanned images of the signed delivery receipt or proof of delivery document. You can select multiple pages if needed."
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:120: Warning: Hardcoded string "📄", should use @string resource [HardcodedText]
+                        android:text="📄"
+                        ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:134: Warning: Hardcoded string "0 pages selected", should use @string resource [HardcodedText]
+                            android:text="0 pages selected"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:143: Warning: Hardcoded string "Ready to submit", should use @string resource [HardcodedText]
+                            android:text="Ready to submit"
+                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:154: Warning: Hardcoded string "Clear", should use @string resource [HardcodedText]
+                        android:text="Clear"
+                        ~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:193: Warning: Hardcoded string "📂 Select POD Images", should use @string resource [HardcodedText]
+                android:text="📂 Select POD Images"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_pod_upload.xml:208: Warning: Hardcoded string "✓ Submit POD", should use @string resource [HardcodedText]
+                android:text="✓ Submit POD"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:18: Warning: Hardcoded string "Settings", should use @string resource [HardcodedText]
+        android:text="Settings"
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:65: Warning: Hardcoded string "👤 My Profile", should use @string resource [HardcodedText]
+                        android:text="👤 My Profile"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:73: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                        android:text="›"
+                        ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:102: Warning: Hardcoded string "🔔 Notifications", should use @string resource [HardcodedText]
+                        android:text="🔔 Notifications"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:140: Warning: Hardcoded string "🌙 Dark Mode", should use @string resource [HardcodedText]
+                        android:text="🌙 Dark Mode"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:179: Warning: Hardcoded string "❓ Support / Help", should use @string resource [HardcodedText]
+                        android:text="❓ Support / Help"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:187: Warning: Hardcoded string "›", should use @string resource [HardcodedText]
+                        android:text="›"
+                        ~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_profile.xml:202: Warning: Hardcoded string "🚪 Log Out", should use @string resource [HardcodedText]
+                android:text="🚪 Log Out"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_receipt_options.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_receipt_options.xml:33: Warning: Hardcoded string "Receipt Upload", should use @string resource [HardcodedText]
+        android:text="Receipt Upload"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_road_service_receipt_upload.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_road_service_receipt_upload.xml:33: Warning: Hardcoded string "Road Service Receipt", should use @string resource [HardcodedText]
+        android:text="Road Service Receipt"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_road_service_receipt_upload.xml:49: Warning: Hardcoded string "Truck: N1", should use @string resource [HardcodedText]
+        android:text="Truck: N1"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_road_service_receipt_upload.xml:66: Warning: Hardcoded string "Upload from Camera", should use @string resource [HardcodedText]
+        android:text="Upload from Camera"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_road_service_receipt_upload.xml:88: Warning: Hardcoded string "Upload from Photos", should use @string resource [HardcodedText]
+        android:text="Upload from Photos"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_status_options.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_status_options.xml:33: Warning: Hardcoded string "Status Updates", should use @string resource [HardcodedText]
+        android:text="Status Updates"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_truck_selection.xml:18: Warning: Hardcoded string "< Back", should use @string resource [HardcodedText]
+        android:text="&lt; Back"
+        ~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/activity_truck_selection.xml:34: Warning: Hardcoded string "Select Truck Number", should use @string resource [HardcodedText]
+        android:text="Select Truck Number"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/menu/bottom_nav_menu.xml:6: Warning: Hardcoded string "Home", should use @string resource [HardcodedText]
+        android:title="Home" />
+        ~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/menu/bottom_nav_menu.xml:10: Warning: Hardcoded string "Notifications", should use @string resource [HardcodedText]
+        android:title="Notifications" />
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/menu/bottom_nav_menu.xml:14: Warning: Hardcoded string "Profile", should use @string resource [HardcodedText]
+        android:title="Profile" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_dispatch_notification.xml:27: Warning: Hardcoded string "🚚", should use @string resource [HardcodedText]
+                android:text="🚚"
+                ~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_dispatch_notification.xml:40: Warning: Hardcoded string "New Load Assignment", should use @string resource [HardcodedText]
+                    android:text="New Load Assignment"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_dispatch_notification.xml:50: Warning: Hardcoded string "NFG-2025-1048", should use @string resource [HardcodedText]
+                    android:text="NFG-2025-1048"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_dispatch_notification.xml:61: Warning: Hardcoded string "NEW", should use @string resource [HardcodedText]
+                android:text="NEW"
+                ~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_dispatch_notification.xml:85: Warning: Hardcoded string "📥 Seattle, WA → 📤 Portland, OR", should use @string resource [HardcodedText]
+            android:text="📥 Seattle, WA → 📤 Portland, OR"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_dispatch_notification.xml:94: Warning: Hardcoded string "Pickup: Oct 17, 2025 at 6:00 AM", should use @string resource [HardcodedText]
+            android:text="Pickup: Oct 17, 2025 at 6:00 AM"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/Users/dagim/NFG/app/src/main/res/layout/item_truck_number.xml:19: Warning: Hardcoded string "N1", should use @string resource [HardcodedText]
+        android:text="N1"
+        ~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 259 warnings

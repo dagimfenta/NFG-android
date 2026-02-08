@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.12.0" type="partial_results">
+    <map id="UnsafeIntentLaunch">
+            <map id="unprotected">
+                <entry
+                    name="com.nfg.nfgandroid.LoginActivity"
+                    boolean="true"/>
+            </map>
+    </map>
+    <map id="UnusedResources">
+        <location id="R.color.black"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/colors.xml"
+            line="3"
+            column="12"
+            startOffset="62"
+            endLine="3"
+            endColumn="24"
+            endOffset="74"/>
+        <location id="R.drawable.ic_close_24"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_close_24.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="10"
+            endColumn="10"
+            endOffset="410"/>
+        <location id="R.drawable.ic_launcher_background"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_launcher_background.xml"
+            line="2"
+            column="1"
+            startOffset="39"
+            endLine="170"
+            endColumn="10"
+            endOffset="5605"/>
+        <location id="R.drawable.ic_launcher_foreground"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_launcher_foreground.xml"
+            line="1"
+            column="1"
+            startOffset="0"
+            endLine="30"
+            endColumn="10"
+            endOffset="1702"/>
+        <location id="R.string.close"
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="10"
+            column="13"
+            startOffset="451"
+            endLine="10"
+            endColumn="25"
+            endOffset="463"/>
+        <entry
+            name="model"
+            string="anim[fade_in(U),fade_out(U)],attr[selectableItemBackground(R)],color[bottom_nav_icon_tint(U),nfg_blue(U),nfg_gray(U),white(U),nfg_blue_dark(U),nfg_blue_light(U),nfg_text_dark(U),ic_launcher_background(U),black(D)],drawable[avatar_circle(U),ic_close_24(D),ic_home_24(U),ic_launcher_background(D),ic_launcher_foreground(D),ic_launcher_foreground_1(E),ic_notifications_24(U),ic_profile_24(U)],id[main(U),btnBack(U),tvTitle(U),tvLoadId(U),btnViewRateConfirmation(U),tvPickupCompany(U),tvPickupNumber(U),tvPickupAddress(U),tvPickupDate(U),tvPickupTime(U),tvDeliveryCompany(U),tvDeliveryAddress(U),tvDeliveryDate(U),tvDeliveryTime(U),btnUpdateStatus(U),btnOnSiteReceiver(U),btnEmpty(U),btnCamera(U),btnGallery(U),btnAcceptLoad(U),btnDeclineLoad(U),btnActiveLoads(U),btnPastLoads(U),emailInputLayout(D),etEmail(U),passwordInputLayout(D),etPassword(U),tvForgotPassword(U),btnLogin(U),tvError(U),logoUnderline(U),tvSubtitle(U),btnLoads(U),btnStatus(U),btnReceipt(U),bottomNav(U),tvProfileTitle(U),profileCard(U),tvAvatar(U),tvNameLabel(D),tvName(U),tvPhoneLabel(D),tvPhone(U),tvEmailLabel(D),tvEmail(U),btnEditProfile(U),notificationsContainer(U),cardLoad0(U),tvLoad0Id(U),tvLoad0Route(U),tvLoad0Date(U),cardLoad1(U),cardLoad2(U),cardLoad3(U),cardLoad4(U),cardLoad5(U),btnOnSiteShipper(U),btnLoaded(U),cardSelectedCount(U),tvSelectedCount(U),btnClearSelection(U),scrollViewImages(U),layoutImagePreviews(U),btnSelectImages(U),btnSubmitPOD(U),cardMyProfile(U),switchNotifications(U),switchDarkMode(U),cardSupport(U),btnLogOut(U),btnFuelReceipt(U),btnRoadServiceReceipt(U),tvTruckNumber(U),btnPickUp(U),btnDropOff(U),rvTruckNumbers(U),tvLoadNumber(U),tvNewBadge(U),tvRoute(U),tvPickupInfo(U),cardTruck(U),nav_home(U),nav_notifications(U),nav_profile(U)],layout[activity_active_loads(U),activity_dropoff_status(U),activity_fuel_receipt_upload(U),activity_load_assignment(U),activity_load_details(U),activity_loads_options(U),activity_login(U),activity_main(U),activity_my_profile(U),activity_notifications(U),activity_past_loads(U),activity_pickup_status(U),activity_pod_upload(U),activity_profile(U),activity_receipt_options(U),activity_road_service_receipt_upload(U),activity_status_options(U),activity_truck_selection(U),item_dispatch_notification(U),item_truck_number(U)],menu[bottom_nav_menu(U)],mipmap[ic_launcher(U),ic_launcher_round(U),ic_launcher_foreground(U)],string[app_name(U),on_site_receiver(U),empty_status(U),home_title(U),home_subtitle(U),loads(U),status_updates(U),receipt_upload(U),on_site_shipper(U),loaded(U),fuel_receipt(U),road_service_receipt(U),pick_up(U),drop_off(U),close(D),status_updated(U)],style[Theme_NFG(U),Widget_Material3_Button_OutlinedButton(R),Widget_Material3_Button(R),Widget_Material3_TextInputLayout_OutlinedBox(R),Widget_Material3_Button_TextButton(R),Base_Theme_NFG(U),Theme_Material3_Light_NoActionBar(R)],xml[data_extraction_rules(U),backup_rules(U),file_paths(U)];3^4^5,c^4,10^11,68^6^2^4^15^16^7^91^8^5^9^92,69^6^2^4^81^24^92^82^91,6a^6^2^4^26^92^91,6b^6^2^4^15^16^8^5^9^7^92^91,6c^6^2^4^15^16^7^91^8^5^9,6d^6^2^4^2a^92^91,6e^6^4^9^5^93^2^7^92,6f^6^83^4^16^84^32^85^33^7^92^86^34^91^87^35^3^7c,70^6^2^4^15^38^8^c^5^9^7^39^91,71^6^4^37^16^3^7c,72^6^2^4^15^16^8^9^5,73^6^2^4^88^4d^92^89^91,74^6^2^4^15^16^8^9^5^94^91^7^92,75^6^4^37^38^8^9^5^7^92^3^7c,76^6^2^4^8a^5b^92^8b^91,77^6^2^4^9^16^26^92^91,78^6^2^4^8c^5e^92^8d^91,79^6^2^4^16,7a^4^9^6^8^5,7b^4,7c^e^12^13,7d^a^7f,7e^a^7f,90^95,95^96^4^8^6^7;;;"/>
+    </map>
+
+</incidents>
