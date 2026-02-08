@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">NFG Logistics</string>
+    <string name="home_title">NFG</string>
+    <string name="home_subtitle">LOGISTICS</string>
+    <string name="loads">🚚 Loads</string>
+    <string name="status_updates">🕒 Status</string>
+    <string name="receipt_upload">🧾 Receipts</string>
+    <string name="fuel_receipt">⛽ Fuel Receipt</string>
+    <string name="road_service_receipt">🛠️ Road Service Receipt</string>
+    <string name="close">Close</string>
+    <string name="pick_up">📥 Pick Up</string>
+    <string name="drop_off">📤 Drop Off</string>
+    <string name="on_site_shipper">📍 On Site at Shipper</string>
+    <string name="loaded">📦 Loaded</string>
+    <string name="on_site_receiver">📍 On Site at Receiver</string>
+    <string name="empty_status">🧲 Empty</string>
+    <string name="status_updated">Your status has been updated</string>
+</resources>

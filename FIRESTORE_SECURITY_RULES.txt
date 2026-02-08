@@ -1,0 +1,61 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if user is a driver
+    function isDriver() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'driver';
+    }
+    
+    // Helper function to check if user is an admin
+    function isAdmin() {
+      return isAuthenticated() && 
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+    
+    // Dispatches collection rules
+    match /dispatches/{dispatchId} {
+      // Drivers can read their own dispatches (using driverID field)
+      allow read: if isDriver() && 
+        resource.data.driverID == request.auth.uid;
+      
+      // Admins can read all dispatches
+      allow read: if isAdmin();
+      
+      // Admins can create/update/delete dispatches
+      allow create, update, delete: if isAdmin();
+    }
+    
+    // Users collection rules
+    match /users/{userId} {
+      allow read: if isAuthenticated();
+      allow write: if isAdmin();
+    }
+    
+    // Status Updates collection rules
+    match /statusUpdates/{statusId} {
+      // Drivers can create status updates
+      allow create: if isDriver() && 
+        request.resource.data.email == request.auth.token.email &&
+        request.resource.data.reviewed == false;
+      
+      // Drivers can read their own status updates
+      allow read: if isDriver() && 
+        resource.data.email == request.auth.token.email;
+      
+      // Admins can read all status updates
+      allow read: if isAdmin();
+      
+      // Admins can update status updates
+      allow update: if isAdmin();
+      
+      // Admins can delete status updates
+      allow delete: if isAdmin();
+    }
+  }
+}

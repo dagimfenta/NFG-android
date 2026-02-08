@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- NFG brand-inspired palette (approximate from site) -->
+    <color name="nfg_blue">#6F9ED0</color>
+    <color name="nfg_blue_dark">#5C88BA</color>
+    <color name="nfg_blue_light">#9FC0E3</color>
+    <color name="nfg_text_dark">#263238</color>
+    <color name="nfg_gray">#B0BEC5</color>
+</resources>
